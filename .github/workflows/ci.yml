@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - Casks/lanwhisk.rb
+
+jobs:
+  lint-test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check cask style
+        run: brew style Casks/lanwhisk.rb
+      - name: Install cask
+        run: |
+          brew tap MilosRandelovic/lanwhisk
+          brew trust MilosRandelovic/lanwhisk
+          cp Casks/lanwhisk.rb "$(brew --repository MilosRandelovic/lanwhisk)/Casks/lanwhisk.rb"
+          brew install --cask lanwhisk
+      - name: Verify installed artifacts
+        run: test -d /Applications/LanWhisk.app
