@@ -15,8 +15,11 @@ Allow Local Network access when macOS asks on the first scan.
 ## Update
 
 ```sh
+brew update
 brew upgrade --cask lanwhisk
 ```
+
+`brew upgrade` refreshes taps on its own only when a day has passed since the last refresh (`HOMEBREW_AUTO_UPDATE_SECS`, 86400 seconds by default), so `brew update` first makes sure `brew upgrade` sees a version the tap has offered since Homebrew last refreshed it.
 
 ## Uninstall
 
